@@ -6,9 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense Tracker</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
+  <select id="type" required>
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+</select>
+
+<select id="category" required>
+    <option value="Salary">Salary</option>
+    <option value="Food">Food</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Travel">Travel</option>
+    <option value="Education">Education</option>
+    <option value="Other">Other</option>
+</select>
 
 <body>
 
@@ -63,7 +73,11 @@
                     step="0.01"
                     required
                 >
-
+                 <input
+                   type="date"
+                   id="date"
+                   required
+                > 
                 <select id="type">
                     <option value="income">Income</option>
                     <option value="expense">Expense</option>
@@ -94,7 +108,31 @@
             </ul>
 
         </section>
+<!-- Monthly Analysis -->
+<section class="analytics">
 
+    <h2>Monthly Expense Analysis</h2>
+
+    <input type="month" id="month-filter">
+
+    <div class="chart-container">
+        <h3>Income vs Expenses</h3>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Expense Categories</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div class="monthly-summary">
+        <h3>Monthly Summary</h3>
+        <p>Income: <span id="monthly-income">₹0.00</span></p>
+        <p>Expenses: <span id="monthly-expenses">₹0.00</span></p>
+        <p>Balance: <span id="monthly-balance">₹0.00</span></p>
+    </div>
+
+</section>
     </main>
 
 </body>
