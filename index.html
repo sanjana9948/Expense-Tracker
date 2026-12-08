@@ -6,133 +6,185 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense Tracker</title>
 
-  <select id="type" required>
-    <option value="income">Income</option>
-    <option value="expense">Expense</option>
-</select>
+    <link rel="stylesheet" href="./style.css">
 
-<select id="category" required>
-    <option value="Salary">Salary</option>
-    <option value="Food">Food</option>
-    <option value="Shopping">Shopping</option>
-    <option value="Travel">Travel</option>
-    <option value="Education">Education</option>
-    <option value="Other">Other</option>
-</select>
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="./script.js" defer></script>
+</head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>Expense Tracker</h1>
-        <p>Manage your money smartly!</p>
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>Expense Tracker</h1>
+                <p>Manage your money, achieve your goals.</p>
+            </div>
+            <div class="header-icon">₹</div>
+        </div>
     </header>
 
-    <!-- Dashboard -->
     <main class="container">
 
-        <!-- Summary Cards -->
+        <section class="welcome">
+            <div>
+                <h2>Your Financial Overview</h2>
+                <p>Track your income and expenses in one place.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard cards -->
         <section class="summary">
 
-            <div class="card">
-                <h3>Total Balance</h3>
+            <div class="card balance-card">
+                <p>Total Balance</p>
                 <h2 id="balance">₹0.00</h2>
+                <span>Available balance</span>
             </div>
 
-            <div class="card">
-                <h3>Total Income</h3>
+            <div class="card income-card">
+                <p>Total Income</p>
                 <h2 id="income">₹0.00</h2>
+                <span>Money received</span>
             </div>
 
-            <div class="card">
-                <h3>Total Expenses</h3>
+            <div class="card expense-card">
+                <p>Total Expenses</p>
                 <h2 id="expenses">₹0.00</h2>
+                <span>Money spent</span>
             </div>
 
         </section>
 
-        <!-- Add Transaction -->
-        <section class="form-section">
-
-            <h2>Add Transaction</h2>
+        <!-- Add transaction -->
+        <section class="panel form-section">
+            <div class="section-heading">
+                <h2>Add Transaction</h2>
+                <p>Enter your income or expense details.</p>
+            </div>
 
             <form id="transaction-form">
 
-                <input
-                    type="text"
-                    id="description"
-                    placeholder="Enter description"
-                    required
-                >
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Grocery shopping"
+                        required
+                    >
+                </div>
 
-                <input
-                    type="number"
-                    id="amount"
-                    placeholder="Enter amount"
-                    min="0.01"
-                    step="0.01"
-                    required
-                >
-                 <input
-                   type="date"
-                   id="date"
-                   required
-                > 
-                <select id="type">
-                    <option value="income">Income</option>
-                    <option value="expense">Expense</option>
-                </select>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
 
-                <select id="category">
-                    <option value="Salary">Salary</option>
-                    <option value="Food">Food</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Travel">Travel</option>
-                    <option value="Education">Education</option>
-                    <option value="Other">Other</option>
-                </select>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
 
-                <button type="submit">Add Transaction</button>
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Transaction
+                </button>
 
             </form>
-
         </section>
 
-        <!-- Transaction History -->
-        <section class="history">
-
-            <h2>Transaction History</h2>
+        <!-- Transaction history -->
+        <section class="panel history">
+            <div class="section-heading">
+                <h2>Transaction History</h2>
+                <p>Your recently recorded transactions.</p>
+            </div>
 
             <ul id="transaction-list">
                 <li class="empty">No transactions yet!</li>
             </ul>
+        </section>
+
+        <!-- Monthly analytics -->
+        <section class="panel analytics">
+
+            <div class="section-heading">
+                <h2>Monthly Analytics</h2>
+                <p>Understand where your money comes from and goes.</p>
+            </div>
+
+            <div class="filter-group">
+                <label for="month-filter">Select Month</label>
+                <input type="month" id="month-filter">
+            </div>
+
+            <div class="charts">
+
+                <div class="chart-container">
+                    <h3>Income vs Expenses</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Expense Categories</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="monthly-summary">
+                <h3>Monthly Summary</h3>
+
+                <div class="monthly-summary-grid">
+                    <div>
+                        <p>Income</p>
+                        <h2 id="monthly-income">₹0.00</h2>
+                    </div>
+
+                    <div>
+                        <p>Expenses</p>
+                        <h2 id="monthly-expenses">₹0.00</h2>
+                    </div>
+
+                    <div>
+                        <p>Balance</p>
+                        <h2 id="monthly-balance">₹0.00</h2>
+                    </div>
+                </div>
+            </div>
 
         </section>
-<!-- Monthly Analysis -->
-<section class="analytics">
 
-    <h2>Monthly Expense Analysis</h2>
+        <footer>
+            <p>Expense Tracker | Manage your money smartly.</p>
+        </footer>
 
-    <input type="month" id="month-filter">
-
-    <div class="chart-container">
-        <h3>Income vs Expenses</h3>
-        <canvas id="monthlyChart"></canvas>
-    </div>
-
-    <div class="chart-container">
-        <h3>Expense Categories</h3>
-        <canvas id="categoryChart"></canvas>
-    </div>
-
-    <div class="monthly-summary">
-        <h3>Monthly Summary</h3>
-        <p>Income: <span id="monthly-income">₹0.00</span></p>
-        <p>Expenses: <span id="monthly-expenses">₹0.00</span></p>
-        <p>Balance: <span id="monthly-balance">₹0.00</span></p>
-    </div>
-
-</section>
     </main>
 
 </body>
